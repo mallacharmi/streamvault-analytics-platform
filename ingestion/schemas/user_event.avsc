@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "UserEvent",
+  "namespace": "com.streamvault.events",
+  "fields": [
+    {"name": "event_id",         "type": "string"},
+    {"name": "user_id",          "type": "string"},
+    {"name": "event_type",       "type": "string"},
+    {"name": "product_id",       "type": ["null", "string"], "default": null},
+    {"name": "session_id",       "type": "string"},
+    {"name": "page_url",         "type": ["null", "string"], "default": null},
+    {"name": "device_type",      "type": ["null", "string"], "default": null},
+    {"name": "ip_address",       "type": ["null", "string"], "default": null},
+    {"name": "event_timestamp",  "type": "string"},
+    {"name": "properties",       "type": ["null", "string"], "default": null}
+  ]
+}

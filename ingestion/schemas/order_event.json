@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OrderEvent",
+  "type": "object",
+  "required": ["order_id", "user_id", "product_id", "quantity", "unit_price", "order_status", "region", "created_at", "source_topic"],
+  "properties": {
+    "order_id":     {"type": "string"},
+    "user_id":      {"type": "string"},
+    "product_id":   {"type": "string"},
+    "quantity":     {"type": "integer", "minimum": 1},
+    "unit_price":   {"type": "number", "minimum": 0.01},
+    "discount_pct": {"type": "number", "minimum": 0, "maximum": 100},
+    "order_status": {"type": "string", "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled", "returned"]},
+    "region":       {"type": "string", "enum": ["north", "south", "east", "west"]},
+    "created_at":   {"type": "string", "format": "date-time"},
+    "source_topic": {"type": "string"}
+  }
+}

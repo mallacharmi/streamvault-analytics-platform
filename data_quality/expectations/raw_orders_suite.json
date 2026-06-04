@@ -1,0 +1,78 @@
+{
+  "expectation_suite_name": "raw_orders_suite",
+  "expectations": [
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "order_id"},
+      "meta": {"description": "order_id must never be null"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_unique",
+      "kwargs": {"column": "order_id"},
+      "meta": {"description": "order_id must be unique"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "ingested_at"},
+      "meta": {"description": "ingested_at must never be null"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "unit_price",
+        "min_value": 0.01,
+        "max_value": 99999.99,
+        "mostly": 1.0
+      },
+      "meta": {"description": "unit_price must be between 0.01 and 99999.99"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "discount_pct",
+        "min_value": 0,
+        "max_value": 100,
+        "mostly": 1.0
+      },
+      "meta": {"description": "discount_pct must be between 0 and 100"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "quantity",
+        "min_value": 1,
+        "mostly": 1.0
+      },
+      "meta": {"description": "quantity must be >= 1"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "order_status",
+        "value_set": ["pending", "confirmed", "shipped", "delivered", "cancelled", "returned"],
+        "mostly": 1.0
+      },
+      "meta": {"description": "order_status must be a valid status"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "region",
+        "value_set": ["north", "south", "east", "west"],
+        "mostly": 1.0
+      },
+      "meta": {"description": "region must be a valid region"}
+    },
+    {
+      "expectation_type": "expect_table_row_count_to_be_between",
+      "kwargs": {
+        "min_value": 1000,
+        "max_value": null
+      },
+      "meta": {"description": "Table must have at least 1000 rows - validates pipeline ran"}
+    }
+  ],
+  "meta": {
+    "great_expectations_version": "0.18.0"
+  }
+}

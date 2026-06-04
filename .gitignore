@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# Environment files
+.env
+
+# Airflow
+airflow/logs/
+airflow/plugins/__pycache__/
+
+# Spark
+spark-warehouse/
+metastore_db/
+
+# dbt
+dbt_packages/
+target/
+logs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# MinIO / Data
+data/
+checkpoints/
+tmp/
+
+# Test Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Docker
+*.pid

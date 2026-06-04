@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned and validated orders from raw.orders"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: "User who placed the order"
+        tests:
+          - not_null
+      - name: ordered_at
+        description: "Timestamp when the order was placed"
+        tests:
+          - not_null
+      - name: order_status
+        description: "Current status of the order"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled', 'returned']
+
+  - name: stg_user_events
+    description: "Cleaned user behavioral events from raw.user_events"
+    columns:
+      - name: event_id
+        description: "Unique event identifier"
+        tests:
+          - not_null
+          - unique
+      - name: session_id
+        description: "Session identifier (not null after filtering)"
+        tests:
+          - not_null
+
+  - name: stg_inventory
+    description: "Cleaned inventory updates from raw.inventory_updates"
+    columns:
+      - name: update_id
+        description: "Unique update identifier"
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_fraud_alerts
+    description: "Cleaned fraud alerts from raw.fraud_alerts"
+    columns:
+      - name: alert_id
+        description: "Unique alert identifier"
+        tests:
+          - not_null

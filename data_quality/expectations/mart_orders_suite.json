@@ -1,0 +1,51 @@
+{
+  "expectation_suite_name": "mart_orders_suite",
+  "expectations": [
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "metric_date"},
+      "meta": {"description": "metric_date must never be null"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "total_gross_revenue",
+        "min_value": 0,
+        "mostly": 1.0
+      },
+      "meta": {"description": "total_gross_revenue must be >= 0"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "cancellation_rate",
+        "min_value": 0,
+        "max_value": 1,
+        "mostly": 1.0
+      },
+      "meta": {"description": "cancellation_rate must be between 0 and 1"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "fraud_alert_rate",
+        "min_value": 0,
+        "max_value": 1,
+        "mostly": 1.0
+      },
+      "meta": {"description": "fraud_alert_rate must be between 0 and 1"}
+    },
+    {
+      "expectation_type": "expect_column_mean_to_be_between",
+      "kwargs": {
+        "column": "avg_order_value",
+        "min_value": 50,
+        "max_value": 5000
+      },
+      "meta": {"description": "avg_order_value mean must be between 50 and 5000 (sanity check)"}
+    }
+  ],
+  "meta": {
+    "great_expectations_version": "0.18.0"
+  }
+}

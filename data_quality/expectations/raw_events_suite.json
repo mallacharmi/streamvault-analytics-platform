@@ -1,0 +1,42 @@
+{
+  "expectation_suite_name": "raw_events_suite",
+  "expectations": [
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "event_id"},
+      "meta": {"description": "event_id must never be null"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_unique",
+      "kwargs": {"column": "event_id"},
+      "meta": {"description": "event_id must be unique"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "user_id"},
+      "meta": {"description": "user_id must never be null"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "session_id"},
+      "meta": {"description": "session_id must never be null"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "event_type",
+        "value_set": ["page_view", "product_view", "add_to_cart", "remove_from_cart", "checkout_start", "purchase", "search"],
+        "mostly": 1.0
+      },
+      "meta": {"description": "event_type must be a valid type"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "event_timestamp"},
+      "meta": {"description": "event_timestamp must never be null"}
+    }
+  ],
+  "meta": {
+    "great_expectations_version": "0.18.0"
+  }
+}

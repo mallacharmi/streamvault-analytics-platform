@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "InventoryEvent",
+  "namespace": "com.streamvault.inventory",
+  "fields": [
+    {"name": "update_id",      "type": "string"},
+    {"name": "product_id",     "type": "string"},
+    {"name": "warehouse_id",   "type": "string"},
+    {"name": "quantity_delta", "type": "int"},
+    {"name": "update_type",    "type": "string"},
+    {"name": "updated_at",     "type": "string"}
+  ]
+}

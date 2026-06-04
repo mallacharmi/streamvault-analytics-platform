@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: mart_daily_business_metrics
+    description: "Daily business KPIs joined with fraud signal counts"
+    tests:
+      - unique:
+          column_name: "metric_date::text || '-' || region"
+    columns:
+      - name: metric_date
+        description: "Date of metrics"
+        tests:
+          - not_null
+      - name: region
+        description: "Geographic region"
+        tests:
+          - not_null
+      - name: fraud_alert_rate
+        description: "Fraction of orders that triggered a fraud alert"
+        tests:
+          - not_null
+
+  - name: mart_customer_segments
+    description: "Customer segmentation and risk classification"
+    columns:
+      - name: user_id
+        description: "Unique user identifier"
+        tests:
+          - not_null
+          - unique
+      - name: customer_segment
+        description: "Business segment for the customer"
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - VIP_ACTIVE
+                - VIP_LAPSED
+                - LOYAL_ACTIVE
+                - LOYAL_CHURNED
+                - REPEAT_BUYER
+                - NEW_CUSTOMER
+                - ONE_TIME_LAPSED
+                - UNCLASSIFIED
+      - name: risk_label
+        description: "Fraud risk classification"
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - HIGH_RISK
+                - MEDIUM_RISK
+                - CLEAN
+
+  - name: mart_inventory_alerts
+    description: "Products requiring restock attention"
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+      - name: warehouse_id
+        tests:
+          - not_null
+      - name: alert_severity
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - CRITICAL
+                - WARNING

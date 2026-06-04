@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "InventoryEvent",
+  "type": "object",
+  "required": ["update_id", "product_id", "warehouse_id", "quantity_delta", "update_type", "updated_at"],
+  "properties": {
+    "update_id":      {"type": "string"},
+    "product_id":     {"type": "string"},
+    "warehouse_id":   {"type": "string"},
+    "quantity_delta": {"type": "integer"},
+    "update_type":    {"type": "string", "enum": ["restock", "sale", "adjustment", "return", "damage_write_off"]},
+    "updated_at":     {"type": "string", "format": "date-time"}
+  }
+}

@@ -1,0 +1,17 @@
+# Copy this file to ~/.dbt/profiles.yml OR to dbt_project/profiles.yml
+# Then run: cd dbt_project && dbt run
+
+streamvault:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      # When running dbt locally (outside Docker), use localhost
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'streamvault_db') }}"
+      user: "{{ env_var('POSTGRES_USER', 'sv_user') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'sv_pass') }}"
+      schema: public
+      threads: 4
+      connect_timeout: 10

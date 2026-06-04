@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_order_daily_summary
+    description: "Daily order aggregations by region"
+    columns:
+      - name: order_date
+        description: "Date of orders"
+        tests:
+          - not_null
+      - name: region
+        description: "Geographic region"
+        tests:
+          - not_null
+    tests:
+      - unique:
+          column_name: "order_date || '-' || region"
+
+  - name: int_user_order_profile
+    description: "Per-user aggregated order history with fraud flags"
+    columns:
+      - name: user_id
+        tests:
+          - not_null
+          - unique
+
+  - name: int_product_inventory_status
+    description: "Current inventory status per product per warehouse"
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+      - name: warehouse_id
+        tests:
+          - not_null
